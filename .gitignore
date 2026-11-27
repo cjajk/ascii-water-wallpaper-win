@@ -1,0 +1,5 @@
+# 编译产物与运行时缓存
+bin/
+WebView2Data/
+log.txt
+*.user
