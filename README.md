@@ -4,6 +4,13 @@
 
 > 与 `dsh-ascii-water-wallpaper`（DSH 桌面壳插件）同源，但这是独立的 Windows 原生实现：一个 exe + 一个 html 就能跑。
 
+## 直接体验
+
+不用装东西，先在浏览器全屏看效果（F11 全屏）：
+
+- 壁纸页面：<https://aka.doubaocdn.com/s/VJK8FOROAU>
+- 效果预览图：<https://aka.doubaocdn.com/s/Zq3WMiJ6ok>
+
 ## 安装
 
 1. 解压发布包，进入 `bin` 目录，双击 `ASCII水面壁纸.exe`。
@@ -35,7 +42,7 @@
 | 静止 | 30 | 44% |
 | 交互 | 60 | 77% |
 
-关键取舍：三角函数换成 2048 项 LUT；水纹每层颜色串预计算；`drawWater` 从 7.67 ms 压到 5.13 ms，整帧 12.59 ms 降到 8.93 ms；关闭 Chromium 的原生遮挡计算以解除 60 Hz 全屏合成；省电三档（前台全屏暂停、60 秒无操作降 12 帧、电池供电 20 帧）。
+关键取舍：三角函数换成 2048 项 LUT；水纹每层颜色串预计算；`drawWater` 从 7.67 ms 压到 5.13 ms，整帧 12.59 ms 降到 8.93 ms；关闭 Chromium 原生遮挡计算以解除 60 Hz 全屏合成；省电三档（前台全屏暂停、60 秒无操作降 12 帧、电池供电 20 帧）。
 
 ## 它是怎么挂上去的
 
@@ -58,7 +65,7 @@ FindWindow("Progman", "Program Manager")
 
 ## 编译
 
-需要 .NET Framework 4.0 的 `csc.exe`（系统自带）+ 三个 WebView2 DLL（见 `bin`）：
+需要 .NET Framework 4.0 的 `csc.exe`（系统自带）+ 三个 WebView2 DLL（见发布包 `bin`）：
 
 ```powershell
 .\build.ps1
