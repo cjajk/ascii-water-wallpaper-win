@@ -1,24 +1,24 @@
 # ASCII 水面壁纸 · Windows 桌面版
 
-把一块活的 ASCII 水面做成 **Windows 真正的桌面壁纸**：水纹在图标底下流动，锦鲤成群游过，时间用字符浮在屏幕中央。不是播放器，不是视频，而是挂在桌面层上的一个 WebView2 窗口。鼠标划过水面会起涟漪，点一下鱼群惊散。
+把一块活的 ASCII 水面做成 **Windows 真正的桌面壁纸**：水纹在图标底下流动，锦鲤成群游过，时间用字符浮在屏幕中央。不是播放器，也不是视频，而是挂在桌面层上的一个 WebView2 窗口。鼠标划过水面会起涟漪，点一下鱼群惊散。
 
 > 与 `dsh-ascii-water-wallpaper`（DSH 桌面壳插件）同源，但这是独立的 Windows 原生实现：一个 exe + 一个 html 就能跑。
 
-## 直接体验
+## 下载
 
-不用装东西，先在浏览器全屏看效果（F11 全屏）：
+- 发布包（exe + WebView2 DLL + 页面 + 源码）：**[v1.0.0 Release](https://github.com/cjajk/ascii-water-wallpaper-win/releases/tag/v1.0.0)**
+- 只想看效果，浏览器全屏（F11）就行：`wallpaper.html`（本仓库根目录）
 
-- 壁纸页面：<https://aka.doubaocdn.com/s/VJK8FOROAU>
-- 效果预览图：<https://aka.doubaocdn.com/s/Zq3WMiJ6ok>
+![预览](preview.png)
 
 ## 安装
 
 1. 解压发布包，进入 `bin` 目录，双击 `ASCII水面壁纸.exe`。
 2. 壁纸立刻铺满桌面，不抢焦点、不进 Alt+Tab、任务栏不显示。
 3. 托盘菜单：重载页面 / 切换时钟（关 / 时:分 / 时:分:秒）/ 退出。
-4. 命令行 `ASCII水面壁纸.exe --stop` 也可以退出。
+4. 命令行 `ASCII水面壁纸.exe --stop` 也能退出。
 
-系统要求：Windows 10/11 x64。WebView2 Runtime 一般系统自带，缺失时装一次 Evergreen Runtime 即可。
+系统要求：Windows 10/11 x64。WebView2 Runtime 一般系统自带，缺失时装一次 Evergreen Runtime。
 
 ## 交互
 
@@ -61,7 +61,7 @@ FindWindow("Progman", "Program Manager")
 - 光标坐标换算：`GetCursorPos` → `ScreenToClient` → 除以 DPI 缩放，才等于页面里的 CSS 坐标。
 - 单实例 Mutex 必须挂在静态字段上。写成局部变量会被 GC 回收，锁失效，两个进程同时跑，耗电翻倍。
 
-有的 Win11 版本会把 `SHELLDLL_DefView` 和 `WorkerW` 一起塞进 `Progman` 里，此时 DefView 的壁纸会盖住 WorkerW，需要按版本判断挂载目标。
+有的 Win11 版本会把 `SHELLDLL_DefView` 和 `WorkerW` 一起塞进 `Progman`，此时 DefView 的壁纸会盖住 WorkerW，需要按版本判断挂载目标。
 
 ## 编译
 
@@ -69,15 +69,6 @@ FindWindow("Progman", "Program Manager")
 
 ```powershell
 .\build.ps1
-```
-
-## 目录
-
-```
-bin/            ASCII水面壁纸.exe + WebView2 DLL
-wallpaper.html  水纹 / 锦鲤 / 水面时钟页面
-src/            壳的 C# 源码（桌面挂载、托盘、省电档位）
-build.ps1       一键编译
 ```
 
 ## License
