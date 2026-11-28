@@ -17,33 +17,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: 下载页面与预览图
-        run: |
-          curl -L --fail -o wallpaper.html "https://aka.doubaocdn.com/s/VJK8FOROAU"
-          curl -L --fail -o preview.png "https://aka.doubaocdn.com/s/Zq3WMiJ6ok"
-          ls -lh wallpaper.html preview.png
-
-      - name: 提交页面到仓库
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add wallpaper.html preview.png
-          git diff --cached --quiet || git commit -m "feat: 更新壁纸页面与预览图"
-          git push
-
       - name: 下载发布包
         run: |
-          curl -L --fail -o ascii-water-wallpaper-win-x64.zip "https://aka.doubaocdn.com/s/HeZrvqfGao"
+          curl -L --fail --retry 4 --retry-delay 3 --retry-all-errors -o ascii-water-wallpaper-win-x64.zip "https://aka.doubaocdn.com/s/HeZrvqfGao"
           ls -lh ascii-water-wallpaper-win-x64.zip
-          unzip -l ascii-water-wallpaper-win-x64.zip
+          unzip -l ascii-water-wallpaper-win-x64.zip | tail -4
 
-      - name: 创建 Release 并上传
+      - name: 上传 Release 资产
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
           gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 \
             --title "ASCII 水面壁纸 · Windows v1.0.0" \
             --notes "Windows 原生桌面壁纸（WorkerW + WebView2 自建壳）。解压后进入 bin 目录双击 ASCII水面壁纸.exe 即可。需要 Windows 10/11 x64 与 WebView2 Runtime。"
-          gh release delete-asset v1.0.0 "ASCII.-win-x64.zip" --yes 2>/dev/null || true
+          for old in $(gh api "repos/$REPO/releases/tags/v1.0.0" --jq '.assets[] | select(.name != "ascii-water-wallpaper-win-x64.zip") | .id'); do
+            gh api -X DELETE "repos/$REPO/releases/assets/$old" || true
+          done
           gh release upload v1.0.0 ascii-water-wallpaper-win-x64.zip --clobber
-          gh release view v1.0.0 --json name,assets
+          gh api "repos/$REPO/releases/tags/v1.0.0" --jq '.assets[] | "{name} {size}"'
